@@ -218,4 +218,186 @@ class AppLocalizationsEn extends AppLocalizations {
   String aboutVersion(String version) {
     return 'Version $version · MIT License';
   }
+
+  @override
+  String get tabCalculate => 'Calculate';
+
+  @override
+  String get tabSleep => 'Sleep log';
+
+  @override
+  String get tabGenerations => 'History';
+
+  @override
+  String get selectOptionHint => 'Tap an option to select it.';
+
+  @override
+  String get addToHistory => 'Add to sleep log';
+
+  @override
+  String get addedToHistory => 'Added to sleep log';
+
+  @override
+  String get sleepHistoryTitle => 'Sleep log';
+
+  @override
+  String get generationHistoryTitle => 'Calculation history';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get clearHistory => 'Clear history';
+
+  @override
+  String get clearSleepConfirmTitle => 'Clear sleep log?';
+
+  @override
+  String clearSleepConfirmBody(int count) {
+    return 'All $count nights will be removed. You can undo right after.';
+  }
+
+  @override
+  String get clearGenerationsConfirmTitle => 'Clear calculation history?';
+
+  @override
+  String clearGenerationsConfirmBody(int count) {
+    return 'All $count calculations will be removed. You can undo right after.';
+  }
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get historyCleared => 'History cleared';
+
+  @override
+  String get entryDeleted => 'Entry deleted';
+
+  @override
+  String get exportFailed => 'Couldn\'t export the file.';
+
+  @override
+  String get sleepEmptyTitle => 'No nights logged yet';
+
+  @override
+  String get sleepEmptyBody =>
+      'Calculate your times, select an option and tap \"Add to sleep log\" — or add a night manually with the + button.';
+
+  @override
+  String get generationsEmptyTitle => 'No calculations yet';
+
+  @override
+  String get generationsEmptyBody =>
+      'Every time you tap \"Calculate\" it is saved here so you can open or edit it later.';
+
+  @override
+  String get lastNights => 'Last nights';
+
+  @override
+  String get statAverage => 'Average sleep';
+
+  @override
+  String get statGoal => 'Nights ≥ 7 h';
+
+  @override
+  String get statBedtime => 'Avg. bedtime';
+
+  @override
+  String statGoalValue(int met, int total) {
+    return '$met of $total';
+  }
+
+  @override
+  String get chartTitle => 'Hours of sleep per night';
+
+  @override
+  String get chartSubtitle => 'Line marks the 7 h goal. Tap a bar for details.';
+
+  @override
+  String get chartGoalLabel => '7 h goal';
+
+  @override
+  String chartSemantics(int count, String average) {
+    return 'Bar chart of hours slept in the last $count nights. Average $average. The list below has every value.';
+  }
+
+  @override
+  String get qualityTitle => 'Night quality';
+
+  @override
+  String get nightsHeading => 'Nights';
+
+  @override
+  String get addNight => 'Add night';
+
+  @override
+  String get editNight => 'Edit night';
+
+  @override
+  String get nightOf => 'Night of';
+
+  @override
+  String get wokeUpAt => 'Woke up at';
+
+  @override
+  String get wentToBedAt => 'Went to bed at';
+
+  @override
+  String get noteLabel => 'Note (optional)';
+
+  @override
+  String get invalidSleep => 'Wake-up time must be after falling asleep.';
+
+  @override
+  String get deleteNightConfirm => 'Delete this night?';
+
+  @override
+  String cyclesApprox(String count) {
+    return '≈ $count cycles';
+  }
+
+  @override
+  String generationWakeTitle(String time) {
+    return 'Bed at $time';
+  }
+
+  @override
+  String generationBedTitle(String time) {
+    return 'Wake up at $time';
+  }
+
+  @override
+  String generationBest(String time, String cycles) {
+    return 'Best: $time ($cycles)';
+  }
+
+  @override
+  String get generationNone => 'No option fit';
+
+  @override
+  String cycleLengthShort(int minutes) {
+    return '$minutes-min cycle';
+  }
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get moreOptions => 'More options';
 }

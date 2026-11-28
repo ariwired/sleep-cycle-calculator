@@ -219,4 +219,188 @@ class AppLocalizationsPt extends AppLocalizations {
   String aboutVersion(String version) {
     return 'Versão $version · Licença MIT';
   }
+
+  @override
+  String get tabCalculate => 'Calcular';
+
+  @override
+  String get tabSleep => 'Sono';
+
+  @override
+  String get tabGenerations => 'Gerações';
+
+  @override
+  String get selectOptionHint => 'Toque em uma opção para selecioná-la.';
+
+  @override
+  String get addToHistory => 'Adicionar ao histórico';
+
+  @override
+  String get addedToHistory => 'Adicionado ao histórico';
+
+  @override
+  String get sleepHistoryTitle => 'Histórico de sono';
+
+  @override
+  String get generationHistoryTitle => 'Histórico de gerações';
+
+  @override
+  String get exportCsv => 'Exportar CSV';
+
+  @override
+  String get clearHistory => 'Limpar histórico';
+
+  @override
+  String get clearSleepConfirmTitle => 'Limpar histórico de sono?';
+
+  @override
+  String clearSleepConfirmBody(int count) {
+    return 'Todas as $count noites serão removidas. Você pode desfazer logo em seguida.';
+  }
+
+  @override
+  String get clearGenerationsConfirmTitle => 'Limpar histórico de gerações?';
+
+  @override
+  String clearGenerationsConfirmBody(int count) {
+    return 'Todos os $count cálculos serão removidos. Você pode desfazer logo em seguida.';
+  }
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get clear => 'Limpar';
+
+  @override
+  String get undo => 'Desfazer';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get delete => 'Excluir';
+
+  @override
+  String get historyCleared => 'Histórico limpo';
+
+  @override
+  String get entryDeleted => 'Registro excluído';
+
+  @override
+  String get exportFailed => 'Não foi possível exportar o arquivo.';
+
+  @override
+  String get sleepEmptyTitle => 'Nenhuma noite registrada';
+
+  @override
+  String get sleepEmptyBody =>
+      'Calcule seus horários, selecione uma opção e toque em \"Adicionar ao histórico\" — ou adicione uma noite manualmente no botão +.';
+
+  @override
+  String get generationsEmptyTitle => 'Nenhum cálculo ainda';
+
+  @override
+  String get generationsEmptyBody =>
+      'Toda vez que você toca em \"Calcular\", o cálculo fica salvo aqui para abrir ou editar depois.';
+
+  @override
+  String get lastNights => 'Últimas noites';
+
+  @override
+  String get statAverage => 'Média de sono';
+
+  @override
+  String get statGoal => 'Noites ≥ 7 h';
+
+  @override
+  String get statBedtime => 'Deitar (média)';
+
+  @override
+  String statGoalValue(int met, int total) {
+    return '$met de $total';
+  }
+
+  @override
+  String get chartTitle => 'Horas de sono por noite';
+
+  @override
+  String get chartSubtitle =>
+      'A linha marca a meta de 7 h. Toque em uma barra para ver detalhes.';
+
+  @override
+  String get chartGoalLabel => 'meta 7 h';
+
+  @override
+  String chartSemantics(int count, String average) {
+    return 'Gráfico de barras das horas dormidas nas últimas $count noites. Média de $average. A lista abaixo tem todos os valores.';
+  }
+
+  @override
+  String get qualityTitle => 'Qualidade das noites';
+
+  @override
+  String get nightsHeading => 'Noites';
+
+  @override
+  String get addNight => 'Adicionar noite';
+
+  @override
+  String get editNight => 'Editar noite';
+
+  @override
+  String get nightOf => 'Noite de';
+
+  @override
+  String get wokeUpAt => 'Acordei às';
+
+  @override
+  String get wentToBedAt => 'Deitei às';
+
+  @override
+  String get noteLabel => 'Observação (opcional)';
+
+  @override
+  String get invalidSleep =>
+      'O horário de acordar precisa ser depois de adormecer.';
+
+  @override
+  String get deleteNightConfirm => 'Excluir esta noite?';
+
+  @override
+  String cyclesApprox(String count) {
+    return '≈ $count ciclos';
+  }
+
+  @override
+  String generationWakeTitle(String time) {
+    return 'Deitar às $time';
+  }
+
+  @override
+  String generationBedTitle(String time) {
+    return 'Acordar às $time';
+  }
+
+  @override
+  String generationBest(String time, String cycles) {
+    return 'Melhor: $time ($cycles)';
+  }
+
+  @override
+  String get generationNone => 'Nenhuma opção coube';
+
+  @override
+  String cycleLengthShort(int minutes) {
+    return 'ciclo de $minutes min';
+  }
+
+  @override
+  String get open => 'Abrir';
+
+  @override
+  String get edit => 'Editar';
+
+  @override
+  String get moreOptions => 'Mais opções';
 }

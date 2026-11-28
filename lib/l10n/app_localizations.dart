@@ -451,6 +451,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version} · MIT License'**
   String aboutVersion(String version);
+
+  /// No description provided for @tabCalculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate'**
+  String get tabCalculate;
+
+  /// No description provided for @tabSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep log'**
+  String get tabSleep;
+
+  /// No description provided for @tabGenerations.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get tabGenerations;
+
+  /// No description provided for @selectOptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an option to select it.'**
+  String get selectOptionHint;
+
+  /// No description provided for @addToHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to sleep log'**
+  String get addToHistory;
+
+  /// No description provided for @addedToHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to sleep log'**
+  String get addedToHistory;
+
+  /// No description provided for @sleepHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep log'**
+  String get sleepHistoryTitle;
+
+  /// No description provided for @generationHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation history'**
+  String get generationHistoryTitle;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportCsv;
+
+  /// No description provided for @clearHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get clearHistory;
+
+  /// No description provided for @clearSleepConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear sleep log?'**
+  String get clearSleepConfirmTitle;
+
+  /// No description provided for @clearSleepConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} nights will be removed. You can undo right after.'**
+  String clearSleepConfirmBody(int count);
+
+  /// No description provided for @clearGenerationsConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear calculation history?'**
+  String get clearGenerationsConfirmTitle;
+
+  /// No description provided for @clearGenerationsConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} calculations will be removed. You can undo right after.'**
+  String clearGenerationsConfirmBody(int count);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @historyCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'History cleared'**
+  String get historyCleared;
+
+  /// No description provided for @entryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get entryDeleted;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t export the file.'**
+  String get exportFailed;
+
+  /// No description provided for @sleepEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No nights logged yet'**
+  String get sleepEmptyTitle;
+
+  /// No description provided for @sleepEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate your times, select an option and tap \"Add to sleep log\" — or add a night manually with the + button.'**
+  String get sleepEmptyBody;
+
+  /// No description provided for @generationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No calculations yet'**
+  String get generationsEmptyTitle;
+
+  /// No description provided for @generationsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every time you tap \"Calculate\" it is saved here so you can open or edit it later.'**
+  String get generationsEmptyBody;
+
+  /// No description provided for @lastNights.
+  ///
+  /// In en, this message translates to:
+  /// **'Last nights'**
+  String get lastNights;
+
+  /// No description provided for @statAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average sleep'**
+  String get statAverage;
+
+  /// No description provided for @statGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Nights ≥ 7 h'**
+  String get statGoal;
+
+  /// No description provided for @statBedtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. bedtime'**
+  String get statBedtime;
+
+  /// No description provided for @statGoalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{met} of {total}'**
+  String statGoalValue(int met, int total);
+
+  /// No description provided for @chartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours of sleep per night'**
+  String get chartTitle;
+
+  /// No description provided for @chartSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Line marks the 7 h goal. Tap a bar for details.'**
+  String get chartSubtitle;
+
+  /// No description provided for @chartGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'7 h goal'**
+  String get chartGoalLabel;
+
+  /// No description provided for @chartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar chart of hours slept in the last {count} nights. Average {average}. The list below has every value.'**
+  String chartSemantics(int count, String average);
+
+  /// No description provided for @qualityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Night quality'**
+  String get qualityTitle;
+
+  /// No description provided for @nightsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Nights'**
+  String get nightsHeading;
+
+  /// No description provided for @addNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Add night'**
+  String get addNight;
+
+  /// No description provided for @editNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit night'**
+  String get editNight;
+
+  /// No description provided for @nightOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Night of'**
+  String get nightOf;
+
+  /// No description provided for @wokeUpAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Woke up at'**
+  String get wokeUpAt;
+
+  /// No description provided for @wentToBedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Went to bed at'**
+  String get wentToBedAt;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get noteLabel;
+
+  /// No description provided for @invalidSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake-up time must be after falling asleep.'**
+  String get invalidSleep;
+
+  /// No description provided for @deleteNightConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this night?'**
+  String get deleteNightConfirm;
+
+  /// No description provided for @cyclesApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'≈ {count} cycles'**
+  String cyclesApprox(String count);
+
+  /// No description provided for @generationWakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed at {time}'**
+  String generationWakeTitle(String time);
+
+  /// No description provided for @generationBedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up at {time}'**
+  String generationBedTitle(String time);
+
+  /// No description provided for @generationBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {time} ({cycles})'**
+  String generationBest(String time, String cycles);
+
+  /// No description provided for @generationNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No option fit'**
+  String get generationNone;
+
+  /// No description provided for @cycleLengthShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}-min cycle'**
+  String cycleLengthShort(int minutes);
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @moreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptions;
 }
 
 class _AppLocalizationsDelegate

@@ -15,7 +15,11 @@
   "tirednessNotSleepy": "Not sleepy",
   "fallAsleepMinutes": "~{minutes} min to fall asleep",
   "@fallAsleepMinutes": {
-    "placeholders": { "minutes": { "type": "int" } }
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "exhaustedHint": "Falling asleep in under 8 minutes is a common sign of sleep deprivation. Try to prioritize a full night tonight.",
   "wakeBeforeToggle": "Wake me up before…",
@@ -25,23 +29,49 @@
   "resultsBedTitle": "Go to bed at",
   "resultsWakeSubtitle": "Going to bed at {time} and falling asleep around {asleep}.",
   "@resultsWakeSubtitle": {
-    "placeholders": { "time": { "type": "String" }, "asleep": { "type": "String" } }
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "asleep": {
+        "type": "String"
+      }
+    }
   },
   "resultsBedSubtitle": "To wake up at {time}. Times already include ~{minutes} min to fall asleep.",
   "@resultsBedSubtitle": {
-    "placeholders": { "time": { "type": "String" }, "minutes": { "type": "int" } }
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "resultsWindow": "Only options before {time}.",
   "@resultsWindow": {
-    "placeholders": { "time": { "type": "String" } }
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "cycles": "{count, plural, =1{1 cycle} other{{count} cycles}}",
   "@cycles": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "hoursOfSleep": "{duration} of sleep",
   "@hoursOfSleep": {
-    "placeholders": { "duration": { "type": "String" } }
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
   },
   "qualityIdeal": "Ideal",
   "qualityAcceptable": "Below recommended",
@@ -50,7 +80,11 @@
   "nextDay": "+1 day",
   "noOptionsWindow": "No full sleep cycle fits before {time}.",
   "@noOptionsWindow": {
-    "placeholders": { "time": { "type": "String" } }
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "noOptionsBedtime": "All bedtimes for this wake-up time have already passed.",
   "noOptionsHint": "Try a later time or adjust how tired you feel.",
@@ -63,7 +97,11 @@
   "settingsCycleLengthHelp": "The average is 90 minutes, but cycles vary from person to person (about 80–120 min).",
   "minutesValue": "{minutes} min",
   "@minutesValue": {
-    "placeholders": { "minutes": { "type": "int" } }
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "settingsDefaultTiredness": "Default tiredness",
   "settingsTimeFormat": "Time format",
@@ -84,6 +122,136 @@
   "linkCopied": "Link copied to clipboard",
   "aboutVersion": "Version {version} · MIT License",
   "@aboutVersion": {
-    "placeholders": { "version": { "type": "String" } }
-  }
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "tabCalculate": "Calculate",
+  "tabSleep": "Sleep log",
+  "tabGenerations": "History",
+  "selectOptionHint": "Tap an option to select it.",
+  "addToHistory": "Add to sleep log",
+  "addedToHistory": "Added to sleep log",
+  "sleepHistoryTitle": "Sleep log",
+  "generationHistoryTitle": "Calculation history",
+  "exportCsv": "Export CSV",
+  "clearHistory": "Clear history",
+  "clearSleepConfirmTitle": "Clear sleep log?",
+  "clearSleepConfirmBody": "All {count} nights will be removed. You can undo right after.",
+  "@clearSleepConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearGenerationsConfirmTitle": "Clear calculation history?",
+  "clearGenerationsConfirmBody": "All {count} calculations will be removed. You can undo right after.",
+  "@clearGenerationsConfirmBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "clear": "Clear",
+  "undo": "Undo",
+  "save": "Save",
+  "delete": "Delete",
+  "historyCleared": "History cleared",
+  "entryDeleted": "Entry deleted",
+  "exportFailed": "Couldn't export the file.",
+  "sleepEmptyTitle": "No nights logged yet",
+  "sleepEmptyBody": "Calculate your times, select an option and tap \"Add to sleep log\" — or add a night manually with the + button.",
+  "generationsEmptyTitle": "No calculations yet",
+  "generationsEmptyBody": "Every time you tap \"Calculate\" it is saved here so you can open or edit it later.",
+  "lastNights": "Last nights",
+  "statAverage": "Average sleep",
+  "statGoal": "Nights ≥ 7 h",
+  "statBedtime": "Avg. bedtime",
+  "statGoalValue": "{met} of {total}",
+  "@statGoalValue": {
+    "placeholders": {
+      "met": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chartTitle": "Hours of sleep per night",
+  "chartSubtitle": "Line marks the 7 h goal. Tap a bar for details.",
+  "chartGoalLabel": "7 h goal",
+  "chartSemantics": "Bar chart of hours slept in the last {count} nights. Average {average}. The list below has every value.",
+  "@chartSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "qualityTitle": "Night quality",
+  "nightsHeading": "Nights",
+  "addNight": "Add night",
+  "editNight": "Edit night",
+  "nightOf": "Night of",
+  "wokeUpAt": "Woke up at",
+  "wentToBedAt": "Went to bed at",
+  "noteLabel": "Note (optional)",
+  "invalidSleep": "Wake-up time must be after falling asleep.",
+  "deleteNightConfirm": "Delete this night?",
+  "cyclesApprox": "≈ {count} cycles",
+  "@cyclesApprox": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "generationWakeTitle": "Bed at {time}",
+  "@generationWakeTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "generationBedTitle": "Wake up at {time}",
+  "@generationBedTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "generationBest": "Best: {time} ({cycles})",
+  "@generationBest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "cycles": {
+        "type": "String"
+      }
+    }
+  },
+  "generationNone": "No option fit",
+  "cycleLengthShort": "{minutes}-min cycle",
+  "@cycleLengthShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "open": "Open",
+  "edit": "Edit",
+  "moreOptions": "More options"
 }

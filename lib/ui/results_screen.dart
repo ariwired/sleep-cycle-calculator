@@ -1,69 +1,73 @@
 import 'package:flutter/material.dart';
 
-import '../core/alarm.dart';
+import '../app.dart';
 import '../core/formatting.dart';
 import '../core/theme.dart';
+import '../data/history.dart';
+import '../domain/calc_mode.dart';
 import '../domain/sleep_calculator.dart';
 import '../domain/sleep_quality.dart';
-import '../domain/tiredness.dart';
 import '../l10n/app_localizations.dart';
 import 'widgets/sleep_option_card.dart';
 
-/// What the results screen needs to render, for either calculation mode.
-class ResultsData {
-  ResultsData.wakeUp({
-    required List<SleepOption> options,
-    required DateTime this.bedtime,
-    required DateTime this.fallAsleepAt,
-    this.wakeBefore,
-  }) : isWakeUpMode = true,
-       wakeTime = null,
-       tiredness = null,
-       // Most sleep first, so the best options are on top.
-       options = options.reversed.toList();
+/// Opens the results of a calculation (new or from the history).
+Future<void> openResults(BuildContext context, GenerationEntry entry) =>
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => ResultsScreen(entry: entry)),
+    );
 
-  ResultsData.bedtime({
-    required this.options,
-    required DateTime this.wakeTime,
-    required Tiredness this.tiredness,
-  }) : isWakeUpMode = false,
-       bedtime = null,
-       fallAsleepAt = null,
-       wakeBefore = null;
+class ResultsScreen extends StatefulWidget {
+  const ResultsScreen({super.key, required this.entry});
 
-  final bool isWakeUpMode;
-  final List<SleepOption> options;
-  final DateTime? bedtime;
-  final DateTime? fallAsleepAt;
-  final DateTime? wakeBefore;
-  final DateTime? wakeTime;
-  final Tiredness? tiredness;
+  final GenerationEntry entry;
 
-  /// Only highlight a "best option" when the list was constrained.
-  bool get highlightBest => wakeBefore != null;
+  @override
+  State<ResultsScreen> createState() => _ResultsScreenState();
 }
 
-class ResultsScreen extends StatelessWidget {
-  const ResultsScreen({
-    super.key,
-    required this.data,
-    required this.today,
-    required this.alarmLauncher,
-  });
+class _ResultsScreenState extends State<ResultsScreen> {
+  late final List<SleepOption> _options;
+  SleepOption? _selected;
 
-  final ResultsData data;
+  /// Options already added to the sleep log from this screen.
+  final Set<SleepOption> _added = {};
 
-  /// Used to decide whether a time falls on the next day.
-  final DateTime today;
-  final AlarmLauncher alarmLauncher;
+  GenerationEntry get entry => widget.entry;
+  bool get _isWakeUp => entry.mode == CalcMode.wakeUp;
 
-  Future<void> _setAlarm(BuildContext context, DateTime time) async {
+  @override
+  void initState() {
+    super.initState();
+    final options = entry.options();
+    // Most sleep first, so the best options are on top.
+    _options = _isWakeUp ? options.reversed.toList() : options;
+  }
+
+  Future<void> _setAlarm(DateTime time) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final ok = await alarmLauncher.setAlarm(time, message: l10n.alarmMessage);
+    final ok = await AppServices.of(context).alarmLauncher
+        .setAlarm(time, message: l10n.alarmMessage);
     if (!ok) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.alarmError)));
     }
+  }
+
+  void _addToHistory() {
+    final option = _selected;
+    if (option == null || _added.contains(option)) return;
+    final l10n = AppLocalizations.of(context);
+    HistoryScope.read(context).addSleep(
+      SleepEntry.fromOption(
+        option,
+        cycleMinutes: entry.cycleMinutes,
+        tiredness: entry.tiredness,
+      ),
+    );
+    setState(() => _added.add(option));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.addedToHistory)));
   }
 
   @override
@@ -71,26 +75,32 @@ class ResultsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final best = data.highlightBest ? SleepCalculator.best(data.options) : null;
+    final best = entry.wakeBefore != null
+        ? SleepCalculator.best(_options)
+        : null;
+    final subtitleStyle = theme.textTheme.bodyLarge?.copyWith(
+      color: scheme.onSurfaceVariant,
+    );
 
-    final String subtitle;
-    if (data.isWakeUpMode) {
-      subtitle = l10n.resultsWakeSubtitle(
-        formatTime(context, data.bedtime!),
-        formatTime(context, data.fallAsleepAt!),
-      );
-    } else {
-      subtitle = l10n.resultsBedSubtitle(
-        formatTime(context, data.wakeTime!),
-        data.tiredness!.fallAsleepMinutes,
-      );
-    }
+    final subtitle = _isWakeUp
+        ? l10n.resultsWakeSubtitle(
+            formatTime(context, entry.time),
+            formatTime(
+              context,
+              entry.time.add(entry.tiredness.fallAsleepDelay),
+            ),
+          )
+        : l10n.resultsBedSubtitle(
+            formatTime(context, entry.time),
+            entry.tiredness.fallAsleepMinutes,
+          );
+
+    final selected = _selected;
+    final alreadyAdded = selected != null && _added.contains(selected);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          data.isWakeUpMode ? l10n.resultsWakeTitle : l10n.resultsBedTitle,
-        ),
+        title: Text(_isWakeUp ? l10n.resultsWakeTitle : l10n.resultsBedTitle),
       ),
       body: SafeArea(
         child: Center(
@@ -99,32 +109,29 @@ class ResultsScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
               children: [
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-                if (data.wakeBefore != null) ...[
+                Text(subtitle, style: subtitleStyle),
+                if (entry.wakeBefore != null) ...[
                   const SizedBox(height: 4),
                   Text(
-                    l10n.resultsWindow(formatTime(context, data.wakeBefore!)),
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
+                    l10n.resultsWindow(formatTime(context, entry.wakeBefore!)),
+                    style: subtitleStyle,
                   ),
                 ],
+                if (_options.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(l10n.selectOptionHint, style: subtitleStyle),
+                ],
                 const SizedBox(height: 20),
-                if (data.options.isEmpty)
+                if (_options.isEmpty)
                   _EmptyState(
-                    message: data.isWakeUpMode
+                    message: _isWakeUp
                         ? l10n.noOptionsWindow(
-                            formatTime(context, data.wakeBefore!),
+                            formatTime(context, entry.wakeBefore!),
                           )
                         : l10n.noOptionsBedtime,
                   )
                 else ...[
-                  for (final option in data.options) ...[
+                  for (final option in _options) ...[
                     _buildCard(context, option, option == best),
                     const SizedBox(height: 12),
                   ],
@@ -136,19 +143,44 @@ class ResultsScreen extends StatelessWidget {
           ),
         ),
       ),
+      bottomNavigationBar: _options.isEmpty
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: FilledButton.icon(
+                  key: const Key('addToHistoryButton'),
+                  onPressed: selected == null || alreadyAdded
+                      ? null
+                      : _addToHistory,
+                  icon: Icon(
+                    alreadyAdded
+                        ? Icons.check_rounded
+                        : Icons.playlist_add_rounded,
+                  ),
+                  label: Text(
+                    alreadyAdded ? l10n.addedToHistory : l10n.addToHistory,
+                  ),
+                ),
+              ),
+            ),
     );
   }
 
   Widget _buildCard(BuildContext context, SleepOption option, bool isBest) {
-    final time = data.isWakeUpMode ? option.wakeTime : option.bedtime;
+    final time = _isWakeUp ? option.wakeTime : option.bedtime;
+    final alarm = AppServices.of(context).alarmLauncher;
     return SleepOptionCard(
       key: ValueKey('option-${option.cycles}'),
       option: option,
       time: time,
       isBest: isBest,
-      showNextDay: !isSameDay(time, today),
-      onSetAlarm: data.isWakeUpMode && alarmLauncher.isSupported
-          ? () => _setAlarm(context, option.wakeTime)
+      selected: option == _selected,
+      onTap: () =>
+          setState(() => _selected = option == _selected ? null : option),
+      showNextDay: !isSameDay(time, entry.createdAt),
+      onSetAlarm: _isWakeUp && alarm.isSupported
+          ? () => _setAlarm(option.wakeTime)
           : null,
     );
   }

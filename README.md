@@ -9,6 +9,8 @@ This project was developed as a practical study for a mobile development course,
   <img src="docs/screenshots/2_results.png" width="200" alt="Wake-up times">
   <img src="docs/screenshots/3_window.png" width="200" alt="Wake-before window">
   <img src="docs/screenshots/4_about.png" width="200" alt="How it works">
+  <img src="docs/screenshots/6_select.png" width="200" alt="Select an option and add it to the sleep log">
+  <img src="docs/screenshots/5_sleep_log.png" width="200" alt="Sleep log with charts">
 </p>
 
 ## Features
@@ -29,6 +31,10 @@ This project was developed as a practical study for a mobile development course,
   | 🟡 Below recommended | 6 h – 7 h | 4 cycles |
   | 🔴 Too short | < 6 h | 1–3 cycles |
 
+- **Calculation history:** every tap on *Calculate* is saved (last 100). Open it again, load it back into the calculator (*Edit*), swipe to delete, clear all (with undo) or export as CSV.
+- **Sleep log:** select an option on the results screen and tap *Add to sleep log*, or add a night manually. Edit or delete any night, clear the log (with undo) and export it as CSV.
+- **Charts & stats:** hours slept per night (last 7 / 14 / 30 nights) with the 7 h goal line and tap-for-details, night quality breakdown, average sleep, nights meeting the goal and average bedtime.
+- **CSV export:** shared through the system share sheet (Drive, e-mail, WhatsApp…). UTF-8 with BOM for Excel; free-text notes are protected against spreadsheet formula injection.
 - **Set alarm (Android):** Opens the clock app with the alarm pre-filled.
 - **Settings:** Cycle length (80–120 min), default tiredness, 12 h / 24 h format — saved on the device.
 - **Dark Mode First:** Dark-only UI with WCAG AA contrast to avoid eye strain at night.
@@ -82,7 +88,7 @@ flutter test --update-goldens tool/screenshots_test.dart # README screenshots
 ```
 lib/
   domain/   pure-Dart sleep math (no Flutter) — calculator, tiredness, quality
-  data/     settings model + persistence (shared_preferences)
+  data/     settings, sleep log & calculation history (shared_preferences), CSV, stats
   core/     theme, formatting, sources, Android alarm intent
   l10n/     translations (ARB → generated AppLocalizations)
   ui/       screens and widgets
@@ -96,7 +102,8 @@ See [PLANO.md](PLANO.md) for the execution plan (in Portuguese).
 
 * Flutter / Dart
 * Material 3
-* shared_preferences, flutter_localizations / intl, url_launcher, android_intent_plus
+* shared_preferences, flutter_localizations / intl, url_launcher, android_intent_plus, share_plus
+* Charts drawn with `CustomPainter` (no chart library)
 
 ## License
 

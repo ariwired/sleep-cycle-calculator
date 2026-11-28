@@ -2,34 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sleep_cycle_calculator/app.dart';
-import 'package:sleep_cycle_calculator/core/alarm.dart';
+import 'package:sleep_cycle_calculator/data/history.dart';
 import 'package:sleep_cycle_calculator/data/settings.dart';
 
-class FakeAlarmLauncher implements AlarmLauncher {
-  final List<DateTime> alarms = [];
-
-  @override
-  bool get isSupported => true;
-
-  @override
-  Future<bool> setAlarm(DateTime time, {required String message}) async {
-    alarms.add(time);
-    return true;
-  }
-}
-
-/// Fixed "now": 10 Jan 2026, 22:00.
-DateTime fixedNow() => DateTime(2026, 1, 10, 22, 0);
+import 'fakes.dart';
 
 void main() {
   late SettingsController settings;
+  late HistoryController history;
   late FakeAlarmLauncher alarm;
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    settings = SettingsController(
-      SettingsRepository(await SharedPreferences.getInstance()),
-    );
+    final prefs = await SharedPreferences.getInstance();
+    settings = SettingsController(SettingsRepository(prefs));
+    history = HistoryController(HistoryRepository(prefs));
     alarm = FakeAlarmLauncher();
   });
 
@@ -42,7 +29,13 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     }
     await tester.pumpWidget(
-      SleepCycleApp(settings: settings, alarmLauncher: alarm, clock: fixedNow),
+      SleepCycleApp(
+        settings: settings,
+        history: history,
+        alarmLauncher: alarm,
+        exporter: FakeExporter(),
+        clock: fixedNow,
+      ),
     );
     await tester.pumpAndSettle();
   }
@@ -187,17 +180,30 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      SleepCycleApp(settings: settings, alarmLauncher: alarm, clock: fixedNow),
+      SleepCycleApp(
+        settings: settings,
+        history: history,
+        alarmLauncher: alarm,
+        exporter: FakeExporter(),
+        clock: fixedNow,
+      ),
     );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Exausto'));
     await tester.pumpAndSettle();
+    final homeList = find.byType(ListView).first;
+    await tester.dragUntilVisible(
+      find.byKey(const Key('wakeBeforeSwitch')),
+      homeList,
+      const Offset(0, -200),
+    );
     await tester.tap(find.byKey(const Key('wakeBeforeSwitch')));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
+    await tester.dragUntilVisible(
       find.byKey(const Key('calculateButton')),
-      200,
+      homeList,
+      const Offset(0, -200),
     );
     await calculate(tester);
     expect(find.text('Acorde às'), findsOneWidget);
@@ -215,7 +221,7 @@ void main() {
 
   testWidgets('is translated to Portuguese', (tester) async {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
-    expect(find.text('Calcular'), findsOneWidget);
+    expect(find.text('Calcular'), findsNWidgets(2)); // tab + button
     expect(find.text('Quando acordar?'), findsOneWidget);
     await calculate(tester);
     expect(find.text('Acorde às'), findsOneWidget);
