@@ -77,8 +77,10 @@ void main() {
       );
       // Asleep at 23:15 → 4 cycles end at 05:15, 5 cycles at 06:45.
       expect(options.map((o) => o.cycles), [1, 2, 3, 4]);
-      expect(SleepCalculator.best(options)!.wakeTime,
-          DateTime(2026, 1, 11, 5, 15));
+      expect(
+        SleepCalculator.best(options)!.wakeTime,
+        DateTime(2026, 1, 11, 5, 15),
+      );
     });
 
     test('wakeBefore exactly on a cycle end is included', () {
@@ -236,19 +238,13 @@ void main() {
 
   group('Tiredness', () {
     test('fall-asleep minutes match the README', () {
-      expect(Tiredness.values.map((t) => t.fallAsleepMinutes), [
-        5,
-        10,
-        15,
-        30,
-      ]);
+      expect(Tiredness.values.map((t) => t.fallAsleepMinutes), [5, 10, 15, 30]);
     });
 
     test('only exhausted suggests sleep deprivation (< 8 min)', () {
-      expect(
-        Tiredness.values.where((t) => t.suggestsSleepDeprivation),
-        [Tiredness.exhausted],
-      );
+      expect(Tiredness.values.where((t) => t.suggestsSleepDeprivation), [
+        Tiredness.exhausted,
+      ]);
     });
 
     test('fromName falls back for unknown values', () {

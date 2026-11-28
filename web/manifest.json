@@ -1,11 +1,11 @@
 {
-    "name": "sleep_cycle_calculator",
-    "short_name": "sleep_cycle_calculator",
+    "name": "Sleep Cycle Calculator",
+    "short_name": "Sleep Cycle",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0B0F1A",
+    "theme_color": "#0B0F1A",
+    "description": "Calculate the best times to wake up or go to bed based on sleep cycles.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

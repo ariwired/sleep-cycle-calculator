@@ -76,14 +76,15 @@ class SleepCalculator {
   }) {
     final fallAsleepAt = bedtime.add(tiredness.fallAsleepDelay);
     return [
-      for (var cycles = 1; cycles <= maxCycles; cycles++)
-        SleepOption(
-          bedtime: bedtime,
-          fallAsleepAt: fallAsleepAt,
-          wakeTime: fallAsleepAt.add(cycleLength * cycles),
-          cycles: cycles,
-        ),
-    ].where((o) => wakeBefore == null || !o.wakeTime.isAfter(wakeBefore))
+          for (var cycles = 1; cycles <= maxCycles; cycles++)
+            SleepOption(
+              bedtime: bedtime,
+              fallAsleepAt: fallAsleepAt,
+              wakeTime: fallAsleepAt.add(cycleLength * cycles),
+              cycles: cycles,
+            ),
+        ]
+        .where((o) => wakeBefore == null || !o.wakeTime.isAfter(wakeBefore))
         .toList();
   }
 
@@ -98,9 +99,10 @@ class SleepCalculator {
     DateTime? notBefore,
   }) {
     return [
-      for (var cycles = maxCycles; cycles >= 1; cycles--)
-        _bedtimeOption(wakeTime, tiredness, cycles),
-    ].where((o) => notBefore == null || !o.bedtime.isBefore(notBefore))
+          for (var cycles = maxCycles; cycles >= 1; cycles--)
+            _bedtimeOption(wakeTime, tiredness, cycles),
+        ]
+        .where((o) => notBefore == null || !o.bedtime.isBefore(notBefore))
         .toList();
   }
 
