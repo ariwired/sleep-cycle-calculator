@@ -146,7 +146,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Icon(Icons.bedtime_rounded, color: scheme.primary),
             const SizedBox(width: 10),
             Flexible(
-              child: Text(l10n.appTitle, overflow: TextOverflow.ellipsis),
+              child: Text(l10n.homeTitle, overflow: TextOverflow.ellipsis),
             ),
           ],
         ),

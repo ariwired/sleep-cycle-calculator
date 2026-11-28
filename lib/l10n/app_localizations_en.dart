@@ -13,6 +13,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Sleep Cycle Calculator';
 
   @override
+  String get homeTitle => 'Sleep Cycles';
+
+  @override
   String get modeWakeUp => 'When to wake up?';
 
   @override
@@ -192,7 +195,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutColorsAcceptable =>
-      '6 to 7 hours — below the recommendation; fine occasionally.';
+      '6 to 7 hours — fine occasionally, but not as a habit.';
 
   @override
   String get aboutColorsPoor =>

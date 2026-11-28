@@ -13,6 +13,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appTitle => 'Calculadora de Ciclos de Sono';
 
   @override
+  String get homeTitle => 'Ciclos de Sono';
+
+  @override
   String get modeWakeUp => 'Quando acordar?';
 
   @override
@@ -193,7 +196,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get aboutColorsAcceptable =>
-      'De 6 a 7 horas — abaixo do recomendado; ok de vez em quando.';
+      'De 6 a 7 horas — ok de vez em quando, mas não como hábito.';
 
   @override
   String get aboutColorsPoor =>

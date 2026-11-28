@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "appTitle": "Sleep Cycle Calculator",
+  "homeTitle": "Sleep Cycles",
   "modeWakeUp": "When to wake up?",
   "modeBedtime": "When to sleep?",
   "bedtimeLabel": "I'm going to bed at",
@@ -75,7 +76,7 @@
   "aboutHowBody": "During the night your brain cycles through light sleep (N1, N2), deep sleep (N3) and REM sleep. One full cycle lasts about 90 minutes on average, and a typical night has 4 to 6 cycles.\n\nWaking up abruptly from deep sleep causes more grogginess (sleep inertia) than waking up from light sleep. At the end of a cycle sleep is lighter, so the app suggests times that line up with the end of full cycles.\n\nThe app adds the estimated time to fall asleep (5–30 min, based on how tired you are) and then adds full cycles.",
   "aboutColorsTitle": "What the colors mean",
   "aboutColorsIdeal": "7 hours or more — meets the recommendation for adults.",
-  "aboutColorsAcceptable": "6 to 7 hours — below the recommendation; fine occasionally.",
+  "aboutColorsAcceptable": "6 to 7 hours — fine occasionally, but not as a habit.",
   "aboutColorsPoor": "Less than 6 hours — regularly sleeping this little is linked to health risks.",
   "aboutLimitsTitle": "Limitations",
   "aboutLimitsBody": "90 minutes is an average: the first cycle is often shorter (70–100 min) and later ones longer (90–120 min). Sleep need also varies with age, genetics and health. This app is an educational estimate, not a medical device. If you have persistent trouble sleeping, talk to a healthcare professional.",

@@ -104,6 +104,12 @@ abstract class AppLocalizations {
   /// **'Sleep Cycle Calculator'**
   String get appTitle;
 
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Cycles'**
+  String get homeTitle;
+
   /// No description provided for @modeWakeUp.
   ///
   /// In en, this message translates to:
@@ -407,7 +413,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutColorsAcceptable.
   ///
   /// In en, this message translates to:
-  /// **'6 to 7 hours — below the recommendation; fine occasionally.'**
+  /// **'6 to 7 hours — fine occasionally, but not as a habit.'**
   String get aboutColorsAcceptable;
 
   /// No description provided for @aboutColorsPoor.
