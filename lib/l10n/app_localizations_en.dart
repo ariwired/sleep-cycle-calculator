@@ -13,7 +13,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Sleep Cycle Calculator';
 
   @override
-  String get homeTitle => 'Sleep Cycles';
+  String get homeTitle => 'Sleep Cycle';
 
   @override
   String get modeWakeUp => 'When to wake up?';

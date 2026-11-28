@@ -10,10 +10,10 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
-  String get appTitle => 'Calculadora de Ciclos de Sono';
+  String get appTitle => 'Sleep Cycle Calculator';
 
   @override
-  String get homeTitle => 'Ciclos de Sono';
+  String get homeTitle => 'Sleep Cycle';
 
   @override
   String get modeWakeUp => 'Quando acordar?';

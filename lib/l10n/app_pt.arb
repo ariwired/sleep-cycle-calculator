@@ -1,7 +1,7 @@
 {
   "@@locale": "pt",
-  "appTitle": "Calculadora de Ciclos de Sono",
-  "homeTitle": "Ciclos de Sono",
+  "appTitle": "Sleep Cycle Calculator",
+  "homeTitle": "Sleep Cycle",
   "modeWakeUp": "Quando acordar?",
   "modeBedtime": "Quando dormir?",
   "bedtimeLabel": "Vou deitar às",

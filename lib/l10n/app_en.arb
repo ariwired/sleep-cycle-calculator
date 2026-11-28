@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "appTitle": "Sleep Cycle Calculator",
-  "homeTitle": "Sleep Cycles",
+  "homeTitle": "Sleep Cycle",
   "modeWakeUp": "When to wake up?",
   "modeBedtime": "When to sleep?",
   "bedtimeLabel": "I'm going to bed at",

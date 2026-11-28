@@ -56,7 +56,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    expect(find.text('Sleep Cycles'), findsOneWidget);
+    expect(find.text('Sleep Cycle'), findsOneWidget);
     expect(find.text('Now · 10:00 PM'), findsOneWidget);
     expect(find.text('Normal'), findsOneWidget);
     expect(find.text('~15 min to fall asleep'), findsOneWidget);

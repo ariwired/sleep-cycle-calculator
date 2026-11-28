@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sleep Cycles'**
+  /// **'Sleep Cycle'**
   String get homeTitle;
 
   /// No description provided for @modeWakeUp.
