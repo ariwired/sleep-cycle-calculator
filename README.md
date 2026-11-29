@@ -4,6 +4,8 @@ A minimalist mobile application built with Flutter to calculate optimal wake-up 
 
 This project was developed as a practical study for a mobile development course, aiming to solve the problem of calculating sleep cycles quickly before bed without relying on web browsers or bloated alarm apps.
 
+> 🌐 **Available in English and Portuguese (Brazil).** The app follows your device language, or you can choose it in **Settings → Language** (*System / Português / English*).
+
 <p align="center">
   <img src="docs/screenshots/1_home.png" width="200" alt="Home screen">
   <img src="docs/screenshots/2_results.png" width="200" alt="Wake-up times">
@@ -12,6 +14,8 @@ This project was developed as a practical study for a mobile development course,
   <img src="docs/screenshots/6_select.png" width="200" alt="Select an option and add it to the sleep log">
   <img src="docs/screenshots/5_sleep_log.png" width="200" alt="Sleep log with charts">
 </p>
+
+<p align="center"><sub>Screenshots show the Portuguese version.</sub></p>
 
 ## Features
 
@@ -96,7 +100,7 @@ test/       unit tests (domain, data) and widget tests
 tool/       icon and screenshot generators
 ```
 
-See [PLANO.md](PLANO.md) for the execution plan (in Portuguese).
+See [PLAN.md](PLAN.md) for the execution plan.
 
 ## Tech Stack
 
