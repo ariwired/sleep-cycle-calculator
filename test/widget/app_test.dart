@@ -222,4 +222,52 @@ void main() {
     expect(find.textContaining('6 ciclos'), findsOneWidget);
     expect(find.text('+1 dia'), findsWidgets);
   });
+
+  testWidgets('language can be switched in settings and is saved', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2220);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      SleepCycleApp(
+        settings: settings,
+        history: history,
+        alarmLauncher: alarm,
+        exporter: FakeExporter(),
+        clock: fixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Calculate'), findsWidgets);
+
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Português'));
+    await tester.pumpAndSettle();
+    expect(find.text('Configurações'), findsOneWidget);
+    expect(find.text('Idioma'), findsOneWidget);
+    expect(settings.settings.language, LanguagePreference.ptBr);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Calcular'), findsWidgets);
+    expect(find.text('Quando acordar?'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Configurações'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(find.text('Language'), findsOneWidget);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const Key('languageSelector')),
+        matching: find.text('System'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(settings.settings.language, LanguagePreference.system);
+    expect(tester.takeException(), isNull);
+  });
 }

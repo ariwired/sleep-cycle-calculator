@@ -102,6 +102,7 @@ class SleepCycleApp extends StatelessWidget {
                 themeMode: ThemeMode.dark,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
+                locale: settings.settings.language.locale,
                 builder: (context, child) {
                   if (use24h == null) return child!;
                   return MediaQuery(

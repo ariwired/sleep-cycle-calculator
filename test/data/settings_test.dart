@@ -21,6 +21,7 @@ void main() {
       cycleMinutes: 100,
       defaultTiredness: Tiredness.tired,
       timeFormat: TimeFormatPreference.h24,
+      language: LanguagePreference.ptBr,
     );
     await r.save(s);
     expect(r.load(), s);
@@ -31,6 +32,7 @@ void main() {
       'cycle_minutes': 300,
       'default_tiredness': 'sleepwalking',
       'time_format': 'sundial',
+      'language': 'klingon',
     });
     expect(r.load(), const AppSettings());
   });

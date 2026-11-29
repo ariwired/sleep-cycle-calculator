@@ -112,5 +112,7 @@
   "cycleLengthShort": "ciclo de {minutes} min",
   "open": "Abrir",
   "edit": "Editar",
-  "moreOptions": "Mais opções"
+  "moreOptions": "Mais opções",
+  "settingsLanguage": "Idioma",
+  "languageSystem": "Sistema"
 }

@@ -403,4 +403,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get moreOptions => 'Mais opções';
+
+  @override
+  String get settingsLanguage => 'Idioma';
+
+  @override
+  String get languageSystem => 'Sistema';
 }

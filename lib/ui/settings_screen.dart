@@ -52,6 +52,30 @@ class SettingsScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
                 section(
+                  l10n.settingsLanguage,
+                  SegmentedButton<LanguagePreference>(
+                    key: const Key('languageSelector'),
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: LanguagePreference.system,
+                        label: Text(l10n.languageSystem),
+                      ),
+                      const ButtonSegment(
+                        value: LanguagePreference.ptBr,
+                        label: Text('Português'),
+                      ),
+                      const ButtonSegment(
+                        value: LanguagePreference.en,
+                        label: Text('English'),
+                      ),
+                    ],
+                    selected: {settings.language},
+                    onSelectionChanged: (s) =>
+                        controller.update(settings.copyWith(language: s.first)),
+                  ),
+                ),
+                section(
                   l10n.settingsCycleLength,
                   help: l10n.settingsCycleLengthHelp,
                   Row(

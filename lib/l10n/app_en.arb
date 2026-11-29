@@ -253,5 +253,7 @@
   },
   "open": "Open",
   "edit": "Edit",
-  "moreOptions": "More options"
+  "moreOptions": "More options",
+  "settingsLanguage": "Language",
+  "languageSystem": "System"
 }

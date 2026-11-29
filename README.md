@@ -36,9 +36,9 @@ This project was developed as a practical study for a mobile development course,
 - **Charts & stats:** hours slept per night (last 7 / 14 / 30 nights) with the 7 h goal line and tap-for-details, night quality breakdown, average sleep, nights meeting the goal and average bedtime.
 - **CSV export:** shared through the system share sheet (Drive, e-mail, WhatsApp…). UTF-8 with BOM for Excel; free-text notes are protected against spreadsheet formula injection.
 - **Set alarm (Android):** Opens the clock app with the alarm pre-filled.
-- **Settings:** Cycle length (80–120 min), default tiredness, 12 h / 24 h format — saved on the device.
+- **Settings:** Language, cycle length (80–120 min), default tiredness, 12 h / 24 h format — saved on the device.
 - **Dark Mode First:** Dark-only UI with WCAG AA contrast to avoid eye strain at night.
-- **Languages:** English and Brazilian Portuguese (follows the device language).
+- **Languages:** English and Brazilian Portuguese — follows the device by default, or pick one in Settings.
 - **"How it works" screen** with the science, limitations and sources.
 
 ## How the math works
