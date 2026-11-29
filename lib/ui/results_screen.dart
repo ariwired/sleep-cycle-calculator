@@ -39,7 +39,6 @@ class _ResultsScreenState extends State<ResultsScreen> {
   void initState() {
     super.initState();
     final options = entry.options();
-    // Most sleep first, so the best options are on top.
     _options = _isWakeUp ? options.reversed.toList() : options;
   }
 

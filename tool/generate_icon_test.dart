@@ -1,7 +1,3 @@
-// Generates the app icon PNGs with Flutter's own canvas (no image editor).
-//
-// Run:  flutter test tool/generate_icon_test.dart
-// Then: dart run flutter_launcher_icons
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -25,7 +21,6 @@ void _paintArtwork(Canvas canvas, {double scale = 1}) {
 
   const center = Offset(_size / 2, _size / 2);
 
-  // Cycle ring: an almost-closed arc with a dot at its end.
   final ring = Paint()
     ..color = _ring
     ..style = PaintingStyle.stroke
@@ -46,7 +41,6 @@ void _paintArtwork(Canvas canvas, {double scale = 1}) {
       Offset(math.cos(start + sweep), math.sin(start + sweep)) * radius;
   canvas.drawCircle(end, 44, Paint()..color = _moon);
 
-  // Crescent moon: a full circle minus an offset circle.
   final moonPath = Path.combine(
     PathOperation.difference,
     Path()..addOval(Rect.fromCircle(center: center, radius: 190)),
@@ -56,7 +50,6 @@ void _paintArtwork(Canvas canvas, {double scale = 1}) {
   );
   canvas.drawPath(moonPath, Paint()..color = _moon);
 
-  // Stars.
   final star = Paint()..color = _moon;
   for (final (offset, r) in [
     (const Offset(610, 395), 22.0),

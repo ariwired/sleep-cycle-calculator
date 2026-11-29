@@ -65,12 +65,11 @@ void main() {
     for (var c = 1; c <= 6; c++) {
       expect(find.byKey(ValueKey('option-$c')), findsOneWidget);
     }
-    // Asleep at 22:15 → 6 cycles = 07:15, 5 cycles = 05:45.
     expect(find.text('7:15 AM'), findsOneWidget);
     expect(find.text('5:45 AM'), findsOneWidget);
     expect(find.text('11:45 PM'), findsOneWidget);
     expect(find.textContaining('9h of sleep'), findsOneWidget);
-    expect(find.text('Ideal'), findsNWidgets(3)); // 2 cards + legend
+    expect(find.text('Ideal'), findsNWidgets(3));
     expect(find.text('Below recommended'), findsNWidgets(2));
     expect(find.text('Too short'), findsNWidgets(4));
     expect(find.text('BEST OPTION'), findsNothing);
@@ -90,7 +89,6 @@ void main() {
     expect(find.text('~5 min to fall asleep'), findsOneWidget);
 
     await calculate(tester);
-    // Asleep at 22:05 → 6 cycles = 07:05.
     expect(find.text('7:05 AM'), findsOneWidget);
   });
 
@@ -103,7 +101,6 @@ void main() {
     expect(find.byKey(const Key('wakeBeforeCard')), findsOneWidget);
 
     await calculate(tester);
-    // Default limit 07:00 → the 6-cycle option (07:15) is filtered out.
     expect(find.byKey(const ValueKey('option-6')), findsNothing);
     expect(find.byKey(const ValueKey('option-5')), findsOneWidget);
     expect(find.text('BEST OPTION'), findsOneWidget);
@@ -121,10 +118,8 @@ void main() {
 
     await calculate(tester);
     expect(find.text('Go to bed at'), findsOneWidget);
-    // Wake 07:00: 6 cycles → bed 21:45 (passed), 5 cycles → 23:15.
     expect(find.byKey(const ValueKey('option-6')), findsNothing);
     expect(find.text('11:15 PM'), findsOneWidget);
-    // No alarm button in bedtime mode.
     expect(find.byTooltip('Set alarm'), findsNothing);
   });
 
@@ -160,7 +155,6 @@ void main() {
     expect(find.text('Now · 22:00'), findsOneWidget);
 
     await calculate(tester);
-    // Asleep 22:15 + 6 × 100 min = 08:15.
     expect(find.text('08:15'), findsOneWidget);
   });
 
@@ -176,7 +170,7 @@ void main() {
   testWidgets('fits a small phone screen without overflow', (tester) async {
     tester.platformDispatcher.localesTestValue = [const Locale('pt', 'BR')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    tester.view.physicalSize = const Size(1080, 2220); // 360 × 740 dp
+    tester.view.physicalSize = const Size(1080, 2220);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -221,7 +215,7 @@ void main() {
 
   testWidgets('is translated to Portuguese', (tester) async {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
-    expect(find.text('Calcular'), findsNWidgets(2)); // tab + button
+    expect(find.text('Calcular'), findsNWidgets(2));
     expect(find.text('Quando acordar?'), findsOneWidget);
     await calculate(tester);
     expect(find.text('Acorde às'), findsOneWidget);

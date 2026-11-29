@@ -99,7 +99,6 @@ void main() {
         tiredness: Tiredness.normal,
         cycleMinutes: 90,
       );
-      // 6 cycles would need bed at 21:45, before createdAt.
       expect(g.options().map((o) => o.cycles), [5, 4, 3, 2, 1]);
       final copy = GenerationEntry.fromJson(
         jsonDecode(jsonEncode(g.toJson())),
@@ -140,7 +139,7 @@ void main() {
       await c.clearSleep();
       expect(c.sleep, isEmpty);
       await c.restoreSleep(backup);
-      await c.restoreSleep(backup); // no duplicates
+      await c.restoreSleep(backup);
       expect(c.sleep.length, 2);
     });
 

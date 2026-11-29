@@ -74,9 +74,8 @@ class _SleepHistoryScreenState extends State<SleepHistoryScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final all = HistoryScope.of(context).sleep; // newest first
+    final all = HistoryScope.of(context).sleep;
 
-    // Chart and stats cover the last N nights, oldest → newest.
     final recent = all.take(_range).toList().reversed.toList();
     final stats = SleepStats.of(recent);
 

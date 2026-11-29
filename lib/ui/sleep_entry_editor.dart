@@ -22,7 +22,7 @@ class SleepEntryEditor extends StatefulWidget {
 }
 
 class _SleepEntryEditorState extends State<SleepEntryEditor> {
-  late DateTime _night; // calendar day of the bedtime
+  late DateTime _night;
   late TimeOfDay _bed;
   late TimeOfDay _wake;
   late Tiredness _tiredness;
@@ -50,7 +50,6 @@ class _SleepEntryEditorState extends State<SleepEntryEditor> {
           );
       _note = TextEditingController(text: e.note);
     } else {
-      // Default: last night, 23:00 → 07:00.
       final now = AppServices.of(context).clock();
       final yesterday = DateTime(now.year, now.month, now.day - 1);
       _night = yesterday;

@@ -96,8 +96,6 @@ class QualitySplitBar extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        // One legend row per quality: long labels ("Abaixo do recomendado")
-        // must be able to wrap on narrow phones.
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 6,

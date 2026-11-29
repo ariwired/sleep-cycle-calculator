@@ -100,10 +100,9 @@ void main() {
     await back(tester);
     await tap(tester, find.text('Sleep log').last);
     expect(find.byKey(const Key('sleepChart')), findsOneWidget);
-    expect(find.text('7h 30min'), findsWidgets); // average stat
+    expect(find.text('7h 30min'), findsWidgets);
     expect(find.text('1 of 1'), findsOneWidget);
 
-    // Tooltip on tap.
     await tap(tester, find.byKey(const Key('sleepChart')));
     expect(find.textContaining('Ideal'), findsWidgets);
   });
@@ -132,7 +131,6 @@ void main() {
     expect(find.text('No nights logged yet'), findsOneWidget);
 
     await tap(tester, find.byKey(const Key('addNightButton')));
-    // Defaults: last night 23:00 → 07:00, normal (15 min) = 7h 45min.
     expect(find.text('7h 45min of sleep'), findsOneWidget);
     await tap(tester, find.byKey(const Key('saveNightButton')));
 
@@ -219,7 +217,6 @@ void main() {
     );
     await tap(tester, find.text('Edit'));
 
-    // Back on the calculator, in bedtime mode with the loaded values.
     expect(find.byKey(const Key('wakeTimeCard')), findsOneWidget);
     expect(find.text('6:30 AM'), findsOneWidget);
     expect(find.text('~10 min to fall asleep'), findsOneWidget);

@@ -15,7 +15,6 @@ void main() {
       );
 
       expect(options.map((o) => o.cycles), [1, 2, 3, 4, 5, 6]);
-      // 22:00 + 15 min to fall asleep = 22:15.
       expect(options.first.wakeTime, DateTime(2026, 1, 10, 23, 45));
       expect(options.last.wakeTime, DateTime(2026, 1, 11, 7, 15));
       expect(options.last.sleepDuration, const Duration(hours: 9));
@@ -27,7 +26,6 @@ void main() {
         bedtime: bed,
         tiredness: Tiredness.normal,
       );
-      // 23:30 + 15 = 23:45; + 5 × 90 min = 07:15 next day.
       expect(options[4].wakeTime, DateTime(2026, 1, 11, 7, 15));
     });
 
@@ -75,7 +73,6 @@ void main() {
         tiredness: Tiredness.normal,
         wakeBefore: limit,
       );
-      // Asleep at 23:15 → 4 cycles end at 05:15, 5 cycles at 06:45.
       expect(options.map((o) => o.cycles), [1, 2, 3, 4]);
       expect(
         SleepCalculator.best(options)!.wakeTime,
@@ -113,7 +110,6 @@ void main() {
         tiredness: Tiredness.normal,
       );
       expect(options.map((o) => o.cycles), [6, 5, 4, 3, 2, 1]);
-      // 07:00 − 9 h = 22:00, − 15 min to fall asleep = 21:45.
       expect(options.first.bedtime, DateTime(2026, 1, 10, 21, 45));
       expect(options.first.fallAsleepAt, DateTime(2026, 1, 10, 22, 0));
       expect(options.last.bedtime, DateTime(2026, 1, 11, 5, 15));
@@ -127,7 +123,6 @@ void main() {
         tiredness: Tiredness.normal,
         notBefore: DateTime(2026, 1, 10, 23, 0),
       );
-      // 5 cycles → bed 23:15; 6 cycles → 21:45 (already passed).
       expect(options.map((o) => o.cycles), [5, 4, 3, 2, 1]);
     });
 

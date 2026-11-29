@@ -1,7 +1,3 @@
-// Renders README screenshots with real fonts.
-//
-// Run: flutter test --update-goldens tool/screenshots_test.dart
-// setMockInitialValues is test-only; this file runs under `flutter test`.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 
 import 'dart:io';
@@ -71,7 +67,6 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     final settings = SettingsController(SettingsRepository(prefs));
     final history = HistoryController(HistoryRepository(prefs));
-    // Two weeks of sample nights for the sleep log screenshot.
     const sleepHours = [
       7.5,
       6,

@@ -288,8 +288,6 @@ class HistoryController extends ChangeNotifier {
     return _repository.saveGenerations(_generations);
   }
 
-  // Sleep log ---------------------------------------------------------------
-
   Future<void> addSleep(SleepEntry entry) {
     _sleep.add(entry);
     return _saveSleep();
@@ -322,8 +320,6 @@ class HistoryController extends ChangeNotifier {
     _sleep.addAll(entries.where((e) => !ids.contains(e.id)));
     return _saveSleep();
   }
-
-  // Calculations ------------------------------------------------------------
 
   Future<void> addGeneration(GenerationEntry entry) {
     _generations.insert(0, entry);

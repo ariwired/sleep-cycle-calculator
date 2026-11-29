@@ -45,7 +45,6 @@ void main() {
     expect(notified, 1);
     expect(r.load().cycleMinutes, 85);
 
-    // Same value: no notification.
     await controller.update(controller.settings);
     expect(notified, 1);
 

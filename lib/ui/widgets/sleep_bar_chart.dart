@@ -137,7 +137,6 @@ class _SleepBarChartState extends State<SleepBarChart> {
           children: [
             chart,
             const SizedBox(height: 12),
-            // Key for the goal line, outside the plot so it never covers bars.
             Row(
               children: [
                 Container(width: 16, height: 1, color: scheme.onSurfaceVariant),
@@ -260,7 +259,6 @@ class _BarChartPainter extends CustomPainter {
     final baseY = top + plotH;
     double yFor(double h) => baseY - (h / maxHours) * plotH;
 
-    // Gridlines: hairline, solid, recessive. Ticks every 2 h.
     final grid = Paint()
       ..color = gridColor
       ..strokeWidth = 1;
@@ -274,7 +272,6 @@ class _BarChartPainter extends CustomPainter {
       );
     }
 
-    // Bars.
     if (hours.isNotEmpty) {
       final slot = plotW / hours.length;
       final barW = math.max(2.0, math.min(_maxBar, slot - _gap));
@@ -293,7 +290,6 @@ class _BarChartPainter extends CustomPainter {
         );
       }
 
-      // X labels: as many as fit without colliding (≥ 44 px apart).
       final every = math.max(1, (44 / slot).ceil());
       for (var i = hours.length - 1; i >= 0; i -= every) {
         final label = _text(xLabels[i]);
@@ -306,7 +302,6 @@ class _BarChartPainter extends CustomPainter {
       }
     }
 
-    // Goal line drawn over the bars so it stays visible.
     final goalY = yFor(goalHours).roundToDouble() + 0.5;
     canvas.drawLine(
       Offset(leftAxis, goalY),
